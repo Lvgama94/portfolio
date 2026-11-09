@@ -260,5 +260,17 @@
  "Não comecei na tecnologia. Passei por liderança e finanças em trabalho voluntário, por logística e por vendas, e foi resolvendo problemas da operação que os dados viraram a minha ferramenta de trabalho.": "I didn't start in tech. I went through leadership and finance in volunteer work, then logistics and sales, and it was by solving operational problems that data became my main work tool.",
  "Experiência profissional": "Professional experience",
  "Organizo dados espalhados em sistemas e planilhas, construo painéis em Power BI que se atualizam sozinhos e automatizo rotinas com SQL, Python e Excel. Tenho experiência coordenando BI e vivência no comercial e na logística, então conheço o lado de quem usa o número no dia a dia.": "I organize data scattered across systems and spreadsheets, build Power BI dashboards that refresh on their own and automate routines with SQL, Python and Excel. I have experience leading BI and a background in sales and logistics, so I know the side of the people who use the numbers every day.",
- "<strong>Na prática:</strong> painéis ligados direto ao banco de dados, com atualização automática, no lugar de planilhas copiadas à mão.": "<strong>In practice:</strong> dashboards connected straight to the database, with automatic refresh, instead of spreadsheets copied by hand."
+ "<strong>Na prática:</strong> painéis ligados direto ao banco de dados, com atualização automática, no lugar de planilhas copiadas à mão.": "<strong>In practice:</strong> dashboards connected straight to the database, with automatic refresh, instead of spreadsheets copied by hand.",
+ "Baixar currículo": "Download CV",
+ "Currículo": "CV",
+ "Abrir o painel completo": "Open the full dashboard",
+ "Contato rápido": "Quick contact",
+ "Painel Financeiro aberto no celular": "Finance dashboard open on a phone",
+ "Telas no Power BI · toque para ampliar": "Power BI screens · tap to enlarge",
+ "People Analytics aberto no celular": "People Analytics open on a phone",
+ "Compras e Estoque aberto no celular": "Purchasing &amp; Inventory open on a phone",
+ "Conciliação bancária aberta no celular": "Bank reconciliation open on a phone",
+ "Telas no Excel · toque para ampliar": "Excel screens · tap to enlarge",
+ "Painel Comercial aberto no celular": "Sales dashboard open on a phone",
+ "Toque para abrir e interagir": "Tap to open and explore"
 }

@@ -125,6 +125,8 @@ for (const painel of paineis) {
   principal.addEventListener("click", () => ampliar(img));
   for (const miniatura of miniaturas) {
     miniatura.addEventListener("click", () => {
+      // No celular a imagem principal fica escondida (a prévia de celular entra no lugar): a miniatura amplia direto
+      if (!principal.offsetParent) { ampliar({ src: miniatura.dataset.src, alt: miniatura.getAttribute("aria-label") }); return; }
       if (miniatura.classList.contains("ativa")) return;
       for (const m of miniaturas) {
         m.classList.toggle("ativa", m === miniatura);

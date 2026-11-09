@@ -675,31 +675,127 @@ dialog.lightbox::backdrop { background: rgba(15, 25, 38, 0.88); }
 .pd-kpi { min-width: 0; padding: 10px 12px; background: var(--fundo); border-radius: 10px; }
 .pd-kpi span { display: block; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--texto-suave); }
 .pd-kpi b { display: block; margin-top: 2px; font-size: 1.22rem; color: var(--marinho); font-variant-numeric: tabular-nums; white-space: nowrap; }
-.pd-kpi em { font-style: normal; font-size: 0.76rem; font-weight: 700; color: #0A7A3D; }
-.pd-grafico { padding: 10px 14px 14px; }
+.pd-kpi em { display: block; font-style: normal; font-size: 0.74rem; font-weight: 700; color: #0A7A3D; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.pd-kpi em.neg { color: #B42318; }
+.pd-grafico { padding: 10px 14px 10px; }
+.pd-cabeca { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 26px; }
 .pd-legenda { font-size: 0.74rem; font-weight: 600; color: var(--texto-suave); }
+.pd-dica { display: inline-flex; align-items: center; gap: 5px; font-size: 0.72rem; font-weight: 700; color: var(--azul-claro); }
+.pd-dica::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--laranja); animation: pulsar-laranja 2.2s ease-out infinite; }
+@keyframes pulsar-laranja {
+  0% { box-shadow: 0 0 0 0 rgba(241, 143, 1, 0.5); }
+  70%, 100% { box-shadow: 0 0 0 8px rgba(241, 143, 1, 0); }
+}
+.pd-ano {
+  padding: 4px 11px;
+  font: inherit;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--azul);
+  background: #E8EEF4;
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.pd-ano:hover { background: #DCE5EF; }
+.pd-acao [hidden] { display: none; }
+
+/* Cada mês é um botão: a barra e a letra; a linha de base fica por trás, na altura do fim das barras */
 .pd-barras {
-  height: 128px;
+  --altura: 128px;
+  position: relative;
   display: grid;
   grid-template-columns: repeat(12, 1fr);
-  align-items: end;
   gap: 6px;
-  margin-top: 8px;
-  border-bottom: 1px solid var(--borda);
+  margin-top: 6px;
 }
-.pd-barras i {
+.pd-barras::after { content: ""; position: absolute; left: 0; right: 0; bottom: 20px; border-top: 1px solid var(--borda); pointer-events: none; }
+.pd-mes {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  height: calc(var(--altura) + 20px);
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.pd-mes i {
   display: block;
-  height: calc(var(--h) * 100%);
+  height: calc(var(--h) * var(--altura));
   background: linear-gradient(180deg, var(--azul-claro), var(--azul));
   border-radius: 4px 4px 0 0;
   transform-origin: bottom;
+  transition: opacity 0.25s ease, filter 0.25s ease;
 }
-.pd-barras i:last-child { background: linear-gradient(180deg, #FFB547, var(--laranja)); }
+.pd-mes b { height: 20px; line-height: 20px; font-size: 0.66rem; font-weight: 600; text-align: center; color: #94A3B4; transition: color 0.25s ease; }
+.pd-mes:last-child i { background: linear-gradient(180deg, #FFB547, var(--laranja)); }
+.pd-mes:hover i { filter: brightness(1.12); }
+.pd-mes:focus-visible { outline: 2px solid var(--laranja); outline-offset: 2px; }
+/* Mês escolhido: ele em laranja, os outros apagados */
+.pd-barras.escolhido .pd-mes i { opacity: 0.32; background: linear-gradient(180deg, var(--azul-claro), var(--azul)); }
+.pd-barras.escolhido .pd-mes:hover i { opacity: 0.6; }
+.pd-barras.escolhido .pd-mes[aria-pressed="true"] i { opacity: 1; background: linear-gradient(180deg, #FFB547, var(--laranja)); }
+.pd-barras.escolhido .pd-mes[aria-pressed="true"] b { color: var(--marinho); font-weight: 800; }
 .animar .pd-barras i { animation: crescer 0.9s cubic-bezier(0.16, 1, 0.3, 1) both; animation-delay: calc(var(--n, 0) * 55ms + 450ms); }
 @keyframes crescer { from { transform: scaleY(0); } }
-.pd-meses { display: grid; grid-template-columns: repeat(12, 1fr); gap: 6px; margin-top: 4px; }
-.pd-meses b { font-size: 0.66rem; font-weight: 600; text-align: center; color: #94A3B4; }
+.pd-abrir {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 11px 14px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--azul);
+  text-decoration: none;
+  background: #F8FAFC;
+  border-top: 1px solid var(--borda);
+}
+.pd-abrir::after { content: "→"; transition: transform 0.2s ease; }
+.pd-abrir:hover { background: #EEF2F7; }
+.pd-abrir:hover::after { transform: translateX(4px); }
 .painel-demo figcaption { margin-top: 12px; font-size: 0.78rem; text-align: center; color: #9FB6CC; }
+
+/* Botão do currículo, com o ícone de baixar na cor do texto */
+.botao.cv { display: inline-flex; align-items: center; gap: 8px; }
+.botao.cv::before {
+  content: "";
+  flex: none;
+  width: 16px;
+  height: 16px;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4v11M7 10l5 5 5-5M5 20h14'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4v11M7 10l5 5 5-5M5 20h14'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* Barra fixa do celular: currículo e WhatsApp, depois do topo e até a seção de contato (home.js) */
+.contato-fixo { display: none; }
+@media (max-width: 700px) {
+  .contato-fixo {
+    position: fixed;
+    z-index: 60;
+    left: 12px;
+    right: 12px;
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    padding: 8px;
+    background: rgba(31, 59, 87, 0.96);
+    border-radius: 14px;
+    box-shadow: 0 10px 30px rgba(5, 15, 28, 0.35);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(calc(100% + 24px));
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease, visibility 0s linear 0.4s;
+  }
+  .contato-fixo.visivel { opacity: 1; visibility: visible; transform: none; transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease, visibility 0s; }
+  .contato-fixo .botao { justify-content: center; padding: 10px 12px; font-size: 0.95rem; text-align: center; }
+}
 
 /* ------------------------------------------------------------ blocos que entram ao rolar (home.js) */
 .animar .revelar {
@@ -866,8 +962,9 @@ dialog.lightbox::backdrop { background: rgba(15, 25, 38, 0.88); }
   .pd-kpi { padding: 8px; }
   .pd-kpi span { font-size: 0.6rem; }
   .pd-kpi b { font-size: 0.95rem; }
-  .pd-barras { height: 96px; gap: 4px; }
-  .pd-meses { gap: 4px; }
+  .pd-kpi em { font-size: 0.66rem; }
+  .pd-grafico { padding: 8px 10px 8px; }
+  .pd-barras { --altura: 96px; gap: 4px; }
   .contador strong { font-size: 1.8rem; }
   .etapa-cartao { padding: 16px 18px; }
   .secao.contato { margin: 44px 16px; padding: 40px 20px; }
@@ -879,12 +976,51 @@ dialog.lightbox::backdrop { background: rgba(15, 25, 38, 0.88); }
   .barra-nav .links a::after { bottom: -4px; }
 }
 
+/* Prévia de celular dos painéis: em tela estreita, a captura do Power BI fica pequena demais para ler.
+   No lugar dela entra a versão interativa já aberta no celular (o cartão inteiro é o link),
+   e as telas do Power BI ficam nas miniaturas, que ampliam direto (site.js) */
+.previa-celular, .rotulo-miniaturas { display: none; }
+@media (max-width: 560px) {
+  .previa-celular {
+    position: relative;
+    display: block;
+    margin: 6px 0 18px;
+    overflow: hidden;
+    background: var(--fundo);
+    border: 1px solid var(--borda);
+    border-radius: 14px;
+    box-shadow: 0 10px 28px rgba(31, 59, 87, 0.14);
+  }
+  .previa-celular img { display: block; width: 100%; height: auto; }
+  .previa-celular a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 12px 16px;
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: #FFFFFF;
+    text-decoration: none;
+    background: var(--marinho);
+  }
+  .previa-celular a::after { content: "→"; font-size: 1.05rem; }
+  .previa-celular a::before { content: ""; position: absolute; inset: 0; }
+  .previa-celular a:focus-visible { outline: none; }
+  .previa-celular:focus-within { outline: 3px solid var(--laranja); outline-offset: 2px; }
+  .projeto.com-previa .imagem-principal { display: none; }
+  .projeto.com-previa .miniaturas { margin-top: 0; }
+  .projeto.com-previa .miniatura, .projeto.com-previa .miniatura.ativa { opacity: 1; border-color: var(--borda); }
+  .rotulo-miniaturas { display: block; margin: 0 0 8px; font-size: 0.74rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--texto-suave); }
+}
+
 /* Quem pede menos movimento no sistema vê a troca sem animação */
 @media (prefers-reduced-motion: reduce) {
   .projeto.entrando, .projeto.ativo .surge { animation: none; }
   .paineis-vitrine.redimensionando { transition: none; }
   .marcador-aba, .imagem-principal img, .abas-vitrine .num { transition: none; }
-  .animar .hero-texto > *, .animar .painel-demo, .animar .pd-barras i, .pulso { animation: none; }
+  .animar .hero-texto > *, .animar .painel-demo, .animar .pd-barras i, .pulso, .pd-dica::before { animation: none; }
+  .contato-fixo, .contato-fixo.visivel, .pd-mes i, .pd-mes b { transition: none; }
   .animar .revelar { opacity: 1; transform: none; transition: none; }
   .pd-janela, .servico, .diferencial { transition: none; }
 }

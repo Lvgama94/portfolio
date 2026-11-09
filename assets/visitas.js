@@ -76,6 +76,9 @@
     if (!nome) return "";
     const projeto = el.closest(".projeto")?.id;
     if (projeto && !el.matches('[role="tab"]')) return `[${projeto}] ${nome}`;
+    // Partes marcadas com data-lugar (o painel do topo, a barra fixa do celular) dizem de onde veio o clique
+    const lugar = el.closest("[data-lugar]")?.dataset.lugar;
+    if (lugar) return `[${lugar}] ${nome}`;
     const pagina = location.pathname.replace(/^\/|\.html$/g, "");
     return pagina && pagina !== "index" ? `[${pagina}.html] ${nome}` : nome;
   }

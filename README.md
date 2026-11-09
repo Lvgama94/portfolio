@@ -36,7 +36,9 @@ assets/relatorio.css        layout do relatório (com estilo de impressão)
 assets/indicadores.js, .css busca, filtros e realce de DAX do catálogo
 assets/financeiro.js, rh.js, compras.js, comercial.js, excel.js   cálculo e gráficos de cada página
 assets/data/*.json          dados de cada página
-assets/img/                 capturas dos painéis em WebP
+assets/img/                 capturas dos painéis em WebP (celular_*.webp: prévias para tela de celular)
+assets/cv/                  currículo em PDF, em português e em inglês
+ferramentas/capturar_celular.mjs  gera as prévias de celular a partir das páginas interativas
 ```
 
 Os JSONs são gerados por `python/exportar_web.py`, no repositório [distribuidora-sul](https://github.com/Lvgama94/distribuidora-sul). Para os painéis, ele recalcula os indicadores a partir do próprio arquivo e só grava se baterem com a view de conferência do SQL (107 indicadores no total). Para o Excel, lê as tabelas que o Power Query gravou nas pastas de trabalho e confere com o SQL e com o CSV do banco. Para o SQL na prática, roda as consultas de `sql/perguntas` e confere com as views os 10 números que elas têm em comum com os painéis. O `indicadores.json` vem de `python/gerar_catalogo.py`, que lê as medidas dos modelos do Power BI.
